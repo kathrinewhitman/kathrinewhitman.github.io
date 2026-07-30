@@ -1,0 +1,18 @@
+---
+title: "Teaching"
+description: "Courses taught and guest lectures given by Kathrine Whitman at Stanford University and Claremont McKenna College."
+---
+
+```{r}
+#| output: asis
+source("R/site.R")
+cat(page_header(
+  title   = "Teaching",
+  eyebrow = "Courses and lectures",
+  lede    = "I teach cognition and ageing, and I like teaching it to mixed-age rooms — the material lands differently when the class contains people at both ends of the span it describes."
+))
+cat(section("Teaching assistantships", eyebrow = "Courses"))
+cat(render_teaching(kind = "ta"))
+cat(section("Guest lectures", eyebrow = "Invited sessions"))
+cat(render_teaching(kind = "lecture"))
+```

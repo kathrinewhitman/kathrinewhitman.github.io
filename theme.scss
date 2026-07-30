@@ -1,0 +1,632 @@
+/*-- scss:defaults --*/
+
+// ==============================================================================
+// Design tokens
+// ==============================================================================
+// Palette: patina. Verdigris is what copper becomes when time acts on it, which
+// is the subject of this site — duration, and what accumulates over it. Ochre is
+// reserved for exactly one job: marking the present moment.
+
+$ink:        #17262b;   // deep slate-teal; body text, footer ground
+$paper:      #fcfcfa;   // near-white, barely warm
+$verdigris:  #37655e;   // primary accent: links, active nav, tick marks
+$ochre:      #9c6b15;   // "now" only. Never decorative.
+$mist:       #e4e9e6;   // hairlines, rules, muted fills
+$slate:      #566b6f;   // secondary text, captions, monospaced labels
+
+$display: "Newsreader", "Iowan Old Style", Georgia, serif;
+$body:    "Karla", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+$mono:    "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+// ------------------------------------------------------------------ Bootstrap
+$font-family-sans-serif: $body;
+$font-family-monospace:  $mono;
+$headings-font-family:   $display;
+$headings-font-weight:   400;
+$font-size-root:         16px;
+$body-bg:                $paper;
+$body-color:             $ink;
+$link-color:             $verdigris;
+$link-hover-color:       $ink;
+$link-decoration:        none;
+$border-color:           $mist;
+$primary:                $verdigris;
+
+// --------------------------------------------------------------------- Quarto
+// A single 940px body column, matching the measure of the reference site.
+$grid-body-width:        940px;
+
+$navbar-bg:              $paper;
+$navbar-fg:              $ink;
+$navbar-hl:              $verdigris;
+$footer-bg:              $ink;
+$footer-fg:              $mist;
+$code-bg:                rgba($verdigris, 0.06);
+$code-color:             $verdigris;
+
+/*-- scss:rules --*/
+
+:root {
+  --ink: #{$ink};
+  --paper: #{$paper};
+  --verdigris: #{$verdigris};
+  --ochre: #{$ochre};
+  --mist: #{$mist};
+  --slate: #{$slate};
+  --display: #{$display};
+  --body: #{$body};
+  --mono: #{$mono};
+
+  // Width of the year column in every gutter list. The continuous rule and the
+  // per-row ticks both derive from this, so they cannot drift apart.
+  --gutter-w: 7rem;
+}
+
+// ==============================================================================
+// Base
+// ==============================================================================
+
+body {
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+main.content { padding-top: 1rem; padding-bottom: 4rem; }
+
+h1, h2, h3, h4 {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.011em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(1.9rem, calc(1.4rem + 1.6vw), 2.6rem); line-height: 1.12; margin: 0; }
+h2 { font-size: 1.4rem; line-height: 1.25; margin: 0; }
+h3 { font-size: 1.0625rem; line-height: 1.35; margin: 0; }
+
+p { margin: 0 0 1rem; }
+main.content p, main.content li { max-width: 40rem; }
+
+a {
+  color: var(--verdigris);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: rgba(55, 101, 94, 0.35);
+  transition: color 120ms ease, text-decoration-color 120ms ease;
+}
+a:hover { color: var(--ink); text-decoration-color: var(--ink); }
+
+// Monospaced eyebrow. Used above every heading; carries the label, never the
+// content, so it can be safely ignored by a reader skimming for substance.
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--slate);
+  margin: 0 0 0.55rem;
+}
+
+.lede {
+  font-family: var(--display);
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  color: var(--slate);
+  max-width: 34rem;
+  margin: 0.9rem 0 0;
+}
+
+.page-head { margin: 1.25rem 0 2.75rem; }
+.section-head { margin: 3.25rem 0 0; }
+.section-head:first-child { margin-top: 0; }
+
+// Body copy written as markdown in the .qmd files.
+.prose { margin: 2.5rem 0 0; }
+.prose > p:first-of-type {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 34rem;
+}
+.prose h3 {
+  font-size: 1.0625rem;
+  margin: 2.25rem 0 0.6rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--mist);
+}
+.prose h3:first-of-type { margin-top: 1.75rem; }
+.prose strong { font-weight: 700; }
+
+.more { margin: 1.6rem 0 0; }
+.more a {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  border-bottom: 1px solid var(--mist);
+  padding-bottom: 0.15rem;
+}
+.more a:hover { border-bottom-color: var(--verdigris); }
+
+// ==============================================================================
+// Navigation
+// ==============================================================================
+
+.navbar {
+  border-bottom: 1px solid var(--mist);
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+  box-shadow: none;
+}
+
+.navbar .navbar-brand {
+  font-family: var(--display);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.navbar .navbar-nav .nav-link {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.055em;
+  text-transform: lowercase;
+  color: var(--slate);
+  padding: 0.3rem 0;
+  margin: 0 0.7rem;
+  border-bottom: 1px solid transparent;
+  text-decoration: none;
+  transition: color 120ms ease, border-color 120ms ease;
+}
+.navbar .navbar-nav .nav-link:hover { color: var(--ink); border-bottom-color: var(--mist); }
+.navbar .navbar-nav .nav-link.active {
+  color: var(--ink);
+  border-bottom-color: var(--verdigris);
+}
+
+// Below Bootstrap's lg breakpoint the navbar collapses into a stacked menu
+// behind the hamburger. The horizontal margins and the underline both stop
+// making sense there, so the active item is marked by colour alone.
+@media (max-width: 991.98px) {
+  .navbar .navbar-nav .nav-link {
+    margin: 0;
+    padding: 0.5rem 0;
+    font-size: 0.8125rem;
+    border-bottom: 0;
+  }
+  .navbar .navbar-nav .nav-link.active { color: var(--verdigris); border-bottom: 0; }
+  .navbar .navbar-nav .nav-link:hover { border-bottom: 0; }
+}
+
+// Every page composes its own heading in R, and `title-block-style: none`
+// should suppress this header — but Quarto ≤1.5 emits it anyway, so it is
+// hidden here too.
+#title-block-header { display: none; }
+
+// ==============================================================================
+// Hero
+// ==============================================================================
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2.75rem;
+  align-items: start;
+  padding: 2.5rem 0 0;
+}
+
+.hero__name {
+  font-family: var(--display);
+  font-size: clamp(2.4rem, calc(1.5rem + 3.6vw), 4rem);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+  margin: 0 0 1.1rem;
+}
+
+.hero__roles { list-style: none; margin: 0 0 1.4rem; padding: 0; }
+.hero__roles li {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--slate);
+  max-width: 28rem;
+}
+.hero__roles li:first-child { color: var(--ink); }
+
+.portrait {
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--mist);
+  filter: saturate(0.92);
+}
+
+// ==============================================================================
+// Link chips
+// ==============================================================================
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; }
+
+.chip {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  text-transform: lowercase;
+  color: var(--slate);
+  text-decoration: none;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--mist);
+  border-radius: 2px;
+  white-space: nowrap;
+  transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease;
+}
+.chip:hover {
+  color: var(--paper);
+  background: var(--verdigris);
+  border-color: var(--verdigris);
+  text-decoration: none;
+}
+.chip--external::after { content: "\2197"; margin-left: 0.3em; opacity: 0.55; }
+
+// Placeholder state: a URL you have not filled in yet renders as inert text
+// rather than a dead link.
+.chip--empty {
+  border-style: dashed;
+  color: rgba(86, 107, 111, 0.6);
+  cursor: help;
+}
+
+// ==============================================================================
+// The lifespan axis — signature element
+// ==============================================================================
+// Tick spacing is the real interval between years, so the shape of the line is
+// information: four years of undergraduate study read as a long stretch, the
+// 2019–2022 moves as a tight cluster. Each tick's position arrives from R as
+// --p, a percentage, which lets the same markup lie flat on wide screens and
+// stand upright on narrow ones.
+
+.axis {
+  position: relative;
+  height: 3.4rem;
+  margin: 3rem 0 0.5rem;
+}
+
+.axis__rule {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 1px;
+  background: linear-gradient(to right,
+    var(--mist) 0%, var(--slate) 6%, var(--slate) 94%, var(--mist) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: axis-draw 900ms cubic-bezier(0.22, 0.61, 0.36, 1) 120ms forwards;
+}
+
+.axis__tick {
+  position: absolute;
+  top: 0;
+  left: calc(var(--p) * 1%);
+  opacity: 0;
+  animation: axis-tick 420ms ease calc(340ms + var(--i) * 85ms) forwards;
+}
+
+.axis__mark {
+  position: absolute;
+  top: 0; left: 0;
+  width: 1px; height: 9px;
+  background: var(--slate);
+}
+
+.axis__year {
+  position: absolute;
+  top: 15px; left: 0;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  color: var(--slate);
+  white-space: nowrap;
+}
+.axis__tick.is-first .axis__year { transform: none; }
+.axis__tick.is-last .axis__year { transform: translateX(-100%); }
+
+.axis__tick--now .axis__mark { top: -3px; height: 15px; width: 2px; background: var(--ochre); }
+.axis__tick--now .axis__year { color: var(--ochre); font-weight: 500; }
+
+.axis__tip {
+  position: absolute;
+  top: 2.2rem; left: 0;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--mist);
+  padding: 0.25rem 0.5rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+  z-index: 3;
+}
+.axis__tick.is-last .axis__tip { transform: translateX(-100%); }
+.axis__tick.is-first .axis__tip { transform: none; }
+.axis__tick:hover .axis__tip { opacity: 1; }
+
+@keyframes axis-draw { to { transform: scaleX(1); } }
+@keyframes axis-tick { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+
+// ==============================================================================
+// The year gutter — the axis, stood on end
+// ==============================================================================
+
+.gutter {
+  position: relative;
+  list-style: none;
+  margin: 1.6rem 0 0;
+  padding: 0;
+}
+
+// One unbroken rule down the whole list rather than a border per row, so the
+// line reads as a continuous span of time.
+.gutter::before {
+  content: "";
+  position: absolute;
+  left: var(--gutter-w);
+  top: 0.45rem; bottom: 0.45rem;
+  width: 1px;
+  background: var(--mist);
+}
+
+.gutter__row {
+  display: grid;
+  grid-template-columns: var(--gutter-w) minmax(0, 1fr);
+  gap: 0;
+  padding: 0.85rem 0;
+}
+
+.gutter__year {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: var(--slate);
+  padding-top: 0.2rem;
+  white-space: nowrap;
+}
+
+.gutter__body { position: relative; padding-left: 1.55rem; }
+.gutter__body::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.72rem;
+  width: 9px; height: 1px;
+  background: var(--slate);
+}
+
+.gutter__title { font-size: 0.9375rem; line-height: 1.55; margin: 0; color: var(--ink); }
+.gutter__title strong { font-weight: 700; }
+
+.gutter__meta {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--slate);
+  margin: 0.15rem 0 0;
+}
+
+.gutter__note {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--slate);
+  margin: 0.3rem 0 0;
+  max-width: 34rem;
+}
+
+// Ochre marks the two awards that carry the most weight, using the same colour
+// the axis reserves for the present. Nothing else on the page uses it.
+.gutter__row.is-featured .gutter__body::before { width: 14px; background: var(--ochre); }
+.gutter__row.is-featured .gutter__year { color: var(--ochre); }
+
+// ==============================================================================
+// References
+// ==============================================================================
+
+.ref__authors { color: var(--slate); }
+.ref__authors strong { color: var(--ink); font-weight: 700; }
+.ref__title { color: var(--ink); }
+.ref__venue { font-family: var(--display); font-style: italic; font-size: 1rem; color: var(--slate); }
+.ref__details { color: var(--slate); }
+
+.ref__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.5rem; }
+
+.tag {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ochre);
+  border: 1px solid rgba(156, 107, 21, 0.3);
+  border-radius: 2px;
+  padding: 0.22rem 0.45rem;
+  white-space: nowrap;
+}
+
+// ==============================================================================
+// Positions
+// ==============================================================================
+
+.posts { list-style: none; margin: 1.6rem 0 0; padding: 0; }
+
+.post {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0 1.75rem;
+  padding: 1.9rem 0;
+  border-top: 1px solid var(--mist);
+}
+.post:first-child { border-top: 0; padding-top: 0.4rem; }
+
+.post__years {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: var(--slate);
+  margin: 0.3rem 0 0;
+  white-space: nowrap;
+}
+
+.post__role { margin: 0; font-size: 1.1875rem; }
+.post__where { font-size: 0.9375rem; color: var(--ink); margin: 0.25rem 0 0; }
+.post__where .sep { color: var(--mist); margin: 0 0.45rem; }
+.post__pi { font-size: 0.875rem; color: var(--slate); margin: 0.15rem 0 0; }
+
+.post__area {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--slate);
+  margin: 0.75rem 0 0;
+  max-width: 34rem;
+}
+
+.post__list { margin: 0.85rem 0 0; padding: 0; list-style: none; }
+.post__list li {
+  position: relative;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  padding-left: 1.05rem;
+  margin: 0 0 0.35rem;
+  color: var(--ink);
+}
+.post__list li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.72em;
+  width: 6px; height: 1px;
+  background: var(--slate);
+}
+
+// ==============================================================================
+// Interests grid
+// ==============================================================================
+
+.grid { display: grid; gap: 2.5rem; margin: 1.75rem 0 0; }
+.grid--interests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid__col ul { list-style: none; margin: 0; padding: 0; }
+.grid__col li {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--mist);
+  color: var(--ink);
+}
+.grid__col li:first-child { border-top: 0; }
+
+// ==============================================================================
+// Footer
+// ==============================================================================
+
+.nav-footer {
+  border-top: 0;
+  background: var(--ink);
+  color: var(--mist);
+  font-size: 0.8125rem;
+  padding: 2rem 0;
+  margin-top: 4rem;
+}
+.nav-footer a { color: var(--paper); text-decoration-color: rgba(252, 252, 250, 0.35); }
+.nav-footer a:hover { color: var(--paper); text-decoration-color: var(--paper); }
+.nav-footer .footer-mono { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.05em; color: rgba(228, 233, 230, 0.7); }
+
+// ==============================================================================
+// Search
+// ==============================================================================
+
+#quarto-search .aa-Autocomplete { font-family: var(--body); }
+#quarto-search-results .search-result-title { font-family: var(--body); }
+.aa-DetachedSearchButton { border-color: var(--mist); border-radius: 2px; }
+
+// ==============================================================================
+// Quality floor: focus, motion, narrow screens, print
+// ==============================================================================
+
+:focus-visible {
+  outline: 2px solid var(--verdigris);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axis__rule { animation: none; transform: none; }
+  .axis__tick { animation: none; opacity: 1; }
+  * { transition-duration: 1ms !important; }
+}
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .hero { display: flex; flex-direction: column-reverse; align-items: flex-start; }
+  .portrait { width: 116px; height: 116px; }
+  .grid--interests { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+
+  // The axis stands upright: same --p percentages, applied to top instead of
+  // left, so no second markup path is needed.
+  .axis { height: auto; min-height: 15rem; margin-top: 2.5rem; padding-left: 0.25rem; }
+  .axis__rule {
+    left: 0; right: auto; top: 0; bottom: 0;
+    width: 1px; height: auto;
+    background: linear-gradient(to bottom,
+      var(--mist) 0%, var(--slate) 6%, var(--slate) 94%, var(--mist) 100%);
+    transform: scaleY(0);
+    transform-origin: center top;
+    animation-name: axis-draw-y;
+  }
+  .axis__tick { left: 0; top: calc(var(--p) * 1%); }
+  .axis__mark { width: 9px; height: 1px; }
+  .axis__year,
+  .axis__tick.is-first .axis__year,
+  .axis__tick.is-last .axis__year {
+    top: -0.5em; left: 1.15rem; transform: none;
+  }
+  .axis__tick--now .axis__mark { top: 0; left: -1px; height: 2px; width: 15px; }
+  .axis__tip,
+  .axis__tick.is-first .axis__tip,
+  .axis__tick.is-last .axis__tip {
+    position: static; transform: none; opacity: 1;
+    display: block; border: 0; background: none; padding: 0;
+    margin: 0.85rem 0 0 1.15rem; color: var(--slate);
+  }
+
+  .gutter::before { display: none; }
+  .gutter__row { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; padding: 1.1rem 0; border-top: 1px solid var(--mist); }
+  .gutter__row:first-child { border-top: 0; }
+  .gutter__body { padding-left: 0; }
+  .gutter__body::before { display: none; }
+
+  .post { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+}
+
+@keyframes axis-draw-y { to { transform: scaleY(1); } }
+
+@media print {
+  .navbar, .nav-footer, .axis, .chips, #quarto-search { display: none !important; }
+  body { font-size: 10.5pt; color: #000; background: #fff; }
+  .gutter__row, .post { break-inside: avoid; }
+  a { text-decoration: none; color: #000; }
+  .gutter::before { background: #ccc; }
+}

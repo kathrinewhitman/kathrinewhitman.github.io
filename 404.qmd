@@ -1,0 +1,14 @@
+---
+title: "Page not found"
+description: "That page does not exist."
+---
+
+```{r}
+#| output: asis
+source("R/site.R")
+cat(page_header(
+  title   = "Nothing here",
+  eyebrow = "Error 404",
+  lede    = "That address does not point to a page. The navigation above will get you back."
+))
+```

@@ -1,0 +1,94 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+
+# ------------------------------------------------------------------------------
+# Site
+# ------------------------------------------------------------------------------
+website:
+  title: "Kathrine Whitman"
+  description: >
+    Kathrine Whitman is a Ph.D. candidate in psychology at Stanford University
+    studying the social determinants of health, longevity and cognition across
+    the lifespan.
+  # Change this to your real address before publishing. It drives the sitemap,
+  # the canonical URLs and every social preview card.
+  site-url: https://kwhitman99.github.io
+  favicon: assets/img/favicon.png
+
+  # Full-text search over every page, built at render time. No plugin, no index
+  # to maintain, and it covers publications and talks because those pages are
+  # rendered to real HTML rather than loaded by script.
+  search:
+    location: navbar
+    type: overlay
+    copy-button: false
+
+  navbar:
+    title: "Kathrine Whitman"
+    pinned: false
+    left:
+      - href: index.qmd
+        text: about
+      - href: research.qmd
+        text: research
+      - href: publications.qmd
+        text: publications
+      - href: talks.qmd
+        text: talks
+      - href: teaching.qmd
+        text: teaching
+      - href: awards.qmd
+        text: awards
+      - href: outreach.qmd
+        text: outreach
+      - href: cv.qmd
+        text: cv
+
+  page-navigation: false
+  back-to-top-navigation: true
+
+  # ---------------------------------------------------------------- discovery
+  open-graph: true
+  twitter-card:
+    card-style: summary
+
+  page-footer:
+    left: |
+      &copy; 2026 Kathrine Whitman
+    right: |
+      <span class="footer-mono">Built with Quarto &middot; hosted on GitHub Pages</span>
+
+# ------------------------------------------------------------------------------
+# Format
+# ------------------------------------------------------------------------------
+format:
+  html:
+    theme: [default, theme.scss]
+    page-layout: article
+    toc: false
+    anchor-sections: false
+    smooth-scroll: true
+    link-external-newwindow: true
+    link-external-icon: false
+    # Titles are composed by hand in each page's R block so the eyebrow, the
+    # heading and the standfirst can be styled as one unit.
+    title-block-style: none
+    include-in-header: assets/head.html
+    lang: en
+
+# ------------------------------------------------------------------------------
+# Execution
+# ------------------------------------------------------------------------------
+execute:
+  echo: false        # never show the R that builds the page
+  warning: false
+  message: false
+  freeze: false      # always re-read the CSVs, so a data edit always shows up
+
+knitr:
+  opts_chunk:
+    dev: png
+    comment: ""

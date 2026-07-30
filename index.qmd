@@ -1,0 +1,70 @@
+---
+title: "Kathrine Whitman"
+description: "Ph.D. candidate in psychology at Stanford University studying the social determinants of health, longevity and cognition across the lifespan."
+pagetitle: "Kathrine Whitman"
+---
+
+```{r}
+#| output: asis
+source("R/site.R")
+
+cat(render_hero(
+  name  = "Kathrine Whitman",
+  roles = c(
+    "Ph.D. Candidate in Psychology",
+    "Lifespan Development Laboratory, Stanford University",
+    "Knight-Hennessy Scholar"
+  ),
+  photo = "assets/img/portrait.jpg",
+  alt   = "Portrait of Kathrine Whitman"
+))
+
+# Proportional time axis. Waypoints come from data/timeline.csv and the right
+# edge is always the current year, so this extends itself as time passes.
+cat(render_axis())
+```
+
+::: {.prose}
+
+I study how long people expect to live, and what those expectations reveal about
+the way advantage accumulates over a lifetime.
+
+I am a Ph.D. candidate in psychology at Stanford University, where I work with
+[Laura Carstensen](https://profiles.stanford.edu/laura-carstensen) in the
+[Lifespan Development Laboratory](https://lifespan.stanford.edu/). My research
+asks how structural conditions — education, income, financial strain — produce
+disparities in health, cognition and longevity, and how social support and the
+emotional strengths that arrive with age can buffer them. Much of my current
+work concerns the widening gap in life expectancy between adults with and
+without a college degree, and whether people's own forecasts of their longevity
+track that divide.
+
+Before Stanford I managed the Umanath Memory and Aging Laboratory at Claremont
+McKenna College, studying how existing knowledge shapes what younger and older
+adults can learn and recall. Earlier I coordinated a longitudinal program on
+late-life suicide at the University of Pittsburgh Medical Center, where I worked
+on the protective side of the question: which social and psychological resources
+keep older adults well. I hold a B.A. in neuroscience from Claremont McKenna
+College.
+
+I care about this work partly because I came to it as a first-generation
+student, and structural advantage is easier to notice from outside it. Alongside
+research I mentor through
+[Paths to PhD](https://psychology.stanford.edu/) and the Next-Generation
+Psychology Scholars Program, and I give talks in older-adult communities on
+memory, ageing and fraud.
+
+:::
+
+```{r}
+#| output: asis
+cat(section("Interests", eyebrow = "What I work on"))
+cat(render_interests())
+
+cat(section("Selected work", eyebrow = "Three papers"))
+cat(render_selected(n = 3))
+cat('<p class="more"><a href="publications.html">All publications &rarr;</a></p>')
+
+# Machine-readable identity for search engines.
+cat(person_jsonld())
+```

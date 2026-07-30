@@ -1,0 +1,56 @@
+---
+title: "Research"
+description: "Research programme and positions held, from Stanford's Lifespan Development Laboratory back to fieldwork in Gulu, Uganda."
+---
+
+```{r}
+#| output: asis
+source("R/site.R")
+cat(page_header(
+  title   = "Research",
+  eyebrow = "Programme and positions",
+  lede    = "A single question, approached from several directions: how do the conditions people live under get written into how long, and how well, they live?"
+))
+```
+
+::: {.prose}
+
+### The through-line
+
+Life expectancy in the United States has diverged sharply by education. Adults
+with a four-year degree now live several years longer, on average, than adults
+without one, and the gap is still opening. My work treats that divide as a
+psychological fact as well as a demographic one. People hold beliefs about how
+long they will live, those beliefs shape what they save, plan and pursue, and
+the beliefs themselves appear to be stratified.
+
+Three strands follow from that.
+
+**Expectation.** Whether subjective longevity expectations are calibrated to
+actual survival probability, and whether the miscalibration is patterned by
+socioeconomic position. Here I work with nationally representative probability
+samples and treat education both as a threshold — degree, no degree — and as a
+gradient, because the two operationalisations do not always agree.
+
+**Buffer.** What offsets structural disadvantage. Social support, close
+relationships and the shift toward emotionally meaningful goals that
+accompanies age all appear to protect health and well-being. Some of my earliest
+work, on late-life suicide, came at this from the clinical end: which resources
+keep older adults alive.
+
+**Knowledge.** How the vast store of information an older adult has accumulated
+interacts with the retrieval problems that come with age. Not all retrieval
+failures are the same, and the phenomenology of a failure — how close it feels
+to success — turns out to predict whether the knowledge is merely inaccessible
+or genuinely gone.
+
+:::
+
+```{r}
+#| output: asis
+cat(section("Positions", eyebrow = "Where the work was done"))
+cat(render_positions())
+
+cat(section("Education", eyebrow = "Training"))
+cat(render_education())
+```

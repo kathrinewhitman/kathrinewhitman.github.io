@@ -1,0 +1,18 @@
+---
+title: "Outreach"
+description: "Mentorship, service and community talks by Kathrine Whitman, including presentations in older-adult communities."
+---
+
+```{r}
+#| output: asis
+source("R/site.R")
+cat(page_header(
+  title   = "Outreach and service",
+  eyebrow = "Mentorship, service, community",
+  lede    = "Research on ageing that never reaches older adults has done only half its job. I speak regularly in senior communities, and I mentor students taking the route into research that I took."
+))
+cat(section("Community talks", eyebrow = "Public audiences"))
+cat(render_community())
+cat(section("Mentorship and service", eyebrow = "Departmental and beyond"))
+cat(render_service())
+```
