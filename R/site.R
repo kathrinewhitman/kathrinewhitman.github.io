@@ -208,6 +208,16 @@ render_axis <- function(df = site_data("timeline"),
   pos <- c(if (span > 0) (years - start_year) / span * 100 else rep(0, length(years)), 100)
   is_now <- c(rep(FALSE, length(years)), TRUE)
 
+  # Upright positions for narrow screens, where every waypoint carries two
+  # lines of text: same proportions, but consecutive ticks are pushed at least
+  # 14% apart so a tight cluster of years stays legible. The flat axis keeps
+  # the true intervals.
+  vpos <- pos
+  for (i in seq_along(vpos)[-1]) {
+    if (vpos[i] - vpos[i - 1] < 14) vpos[i] <- vpos[i - 1] + 14
+  }
+  if (max(vpos) > 100) vpos <- vpos / max(vpos) * 100
+
   # suppress a label if the next one is too close; keep the tick
   show <- rep(TRUE, length(pos))
   last_shown <- -Inf
@@ -226,10 +236,11 @@ render_axis <- function(df = site_data("timeline"),
     # screens and to `top` on narrow ones, so the axis lies flat or stands
     # upright from one set of markup.
     sprintf(
-      '<span class="axis__tick%s%s" style="--p:%.3f;--i:%d"><span class="axis__mark"></span>%s<span class="axis__tip">%s</span></span>',
+      '<span class="axis__tick%s%s" style="--p:%.3f;--pv:%.3f;--i:%d"><span class="axis__mark"></span>%s<span class="axis__tip">%s</span></span>',
       if (is_now[i]) " axis__tick--now" else "",
       edge,
       pos[i],
+      vpos[i],
       i,
       if (show[i]) sprintf('<span class="axis__year">%s</span>', esc(labels[i])) else "",
       esc(places[i])

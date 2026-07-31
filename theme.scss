@@ -586,7 +586,7 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 
   // The axis stands upright: same --p percentages, applied to top instead of
   // left, so no second markup path is needed.
-  .axis { height: auto; min-height: 15rem; margin-top: 2.5rem; padding-left: 0.25rem; }
+  .axis { height: auto; min-height: 20rem; margin-top: 2.5rem; padding-left: 0.25rem; }
   .axis__rule {
     left: 0; right: auto; top: 0; bottom: 0;
     width: 1px; height: auto;
@@ -596,7 +596,7 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
     transform-origin: center top;
     animation-name: axis-draw-y;
   }
-  .axis__tick { left: 0; top: calc(var(--p) * 1%); }
+  .axis__tick { left: 0; top: calc(var(--pv, var(--p)) * 1%); }
   .axis__mark { width: 9px; height: 1px; }
   .axis__year,
   .axis__tick.is-first .axis__year,
