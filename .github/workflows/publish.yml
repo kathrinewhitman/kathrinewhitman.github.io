@@ -34,8 +34,11 @@ jobs:
         with:
           use-public-rspm: true
 
-      # R/site.R deliberately uses base R only, so there are no packages to
-      # install here. If you ever add a dependency, install it in this step.
+      # R/site.R deliberately uses base R only, but Quarto's knitr engine needs
+      # these two to execute the R chunks at all. use-public-rspm above serves
+      # them as prebuilt binaries, so this stays fast.
+      - name: Install R packages
+        run: Rscript -e 'install.packages(c("knitr", "rmarkdown"))'
 
       - name: Render site
         run: quarto render
