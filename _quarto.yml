@@ -15,7 +15,7 @@ website:
     the lifespan.
   # Change this to your real address before publishing. It drives the sitemap,
   # the canonical URLs and every social preview card.
-  site-url: https://kwhitman99.github.io
+  site-url: https://kathrinewhitman.github.io
   favicon: assets/img/favicon.png
 
   # Full-text search over every page, built at render time. No plugin, no index
