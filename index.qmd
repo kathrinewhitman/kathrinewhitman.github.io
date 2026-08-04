@@ -18,10 +18,6 @@ cat(render_hero(
   photo = "assets/img/portrait.jpg",
   alt   = "Portrait of Kathrine Whitman"
 ))
-
-# Proportional time axis. Waypoints come from data/timeline.csv and the right
-# edge is always the current year, so this extends itself as time passes.
-cat(render_axis())
 ```
 
 ::: {.prose}
