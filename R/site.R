@@ -112,7 +112,9 @@ chip <- function(label, url = "", aria = "") {
   if (!has_text(url)) {
     return(sprintf('<span class="chip chip--empty" title="Add this URL in data/links.csv">%s</span>', label_html))
   }
-  external <- !grepl("^mailto:", url)
+  # Only a real off-site address is external. A relative path — the CV PDF, say
+  # — gets no arrow and no rel="me".
+  external <- grepl("^https?://", url)
   sprintf(
     '<a class="chip%s" href="%s"%s%s>%s</a>',
     if (external) " chip--external" else "",
@@ -174,94 +176,6 @@ render_hero <- function(name, roles, photo, alt = name, links = site_data("links
   )
 }
 
-# --- the lifespan axis (the site's signature element) -------------------------
-
-#' A proportional time axis: tick spacing is the real interval between years,
-#' so the shape of the line carries information. Domain runs from the earliest
-#' waypoint to the current year, which means the axis extends itself over time.
-#'
-#' @param df data/timeline.csv — year, label, place, current
-#' @param end_year defaults to the current calendar year
-#' @param min_gap minimum separation, in percent of axis width, before a year
-#'   label is suppressed to avoid overprinting (the tick always stays)
-render_axis <- function(df = site_data("timeline"),
-                        end_year = as.integer(format(Sys.Date(), "%Y")),
-                        min_gap = 6) {
-  years <- suppressWarnings(as.integer(df$year))
-  keep <- !is.na(years)
-  df <- df[keep, , drop = FALSE]
-  years <- years[keep]
-  ord <- order(years)
-  df <- df[ord, , drop = FALSE]
-  years <- years[ord]
-
-  start_year <- min(years)
-  if (end_year <= start_year) end_year <- max(years)
-  span <- end_year - start_year
-
-  # waypoints, then "now" pinned to the right edge
-  labels <- c(as.character(years), "now")
-  places <- c(
-    trimws(paste(df$label, ifelse(has_text(df$place), paste0("\u2014 ", df$place), ""))),
-    "present"
-  )
-  pos <- c(if (span > 0) (years - start_year) / span * 100 else rep(0, length(years)), 100)
-  is_now <- c(rep(FALSE, length(years)), TRUE)
-
-  # Upright positions for narrow screens, where every waypoint carries two
-  # lines of text: same proportions, but consecutive ticks are pushed at least
-  # 14% apart so a tight cluster of years stays legible. The flat axis keeps
-  # the true intervals.
-  vpos <- pos
-  for (i in seq_along(vpos)[-1]) {
-    if (vpos[i] - vpos[i - 1] < 14) vpos[i] <- vpos[i - 1] + 14
-  }
-  if (max(vpos) > 100) vpos <- vpos / max(vpos) * 100
-
-  # suppress a label if the next one is too close; keep the tick
-  show <- rep(TRUE, length(pos))
-  last_shown <- -Inf
-  for (i in seq_along(pos)) {
-    if (is_now[i] || pos[i] - last_shown >= min_gap) {
-      show[i] <- TRUE
-      last_shown <- pos[i]
-    } else {
-      show[i] <- FALSE
-    }
-  }
-
-  ticks <- vapply(seq_along(pos), function(i) {
-    edge <- if (i == 1) " is-first" else if (i == length(pos)) " is-last" else ""
-    # Position travels as --p (a bare number). CSS applies it to `left` on wide
-    # screens and to `top` on narrow ones, so the axis lies flat or stands
-    # upright from one set of markup.
-    sprintf(
-      '<span class="axis__tick%s%s" style="--p:%.3f;--pv:%.3f;--i:%d"><span class="axis__mark"></span>%s<span class="axis__tip">%s</span></span>',
-      if (is_now[i]) " axis__tick--now" else "",
-      edge,
-      pos[i],
-      vpos[i],
-      i,
-      if (show[i]) sprintf('<span class="axis__year">%s</span>', esc(labels[i])) else "",
-      esc(places[i])
-    )
-  }, character(1))
-
-  described <- paste(
-    sprintf("%s, %s", labels[!is_now], places[!is_now]),
-    collapse = "; "
-  )
-
-  paste0(
-    '<div class="axis" role="img" aria-label="',
-    esc(sprintf("Research path from %d to the present: %s.", start_year, described)),
-    '">',
-    '<span class="axis__rule" aria-hidden="true"></span>',
-    paste(ticks, collapse = ""),
-    "</div>"
-  )
-}
-
 # --- the year gutter (the axis, rotated) --------------------------------------
 
 #' Generic list with a monospaced year column and a hairline rule down the left
@@ -316,7 +230,7 @@ format_reference <- function(row) {
 #' Full publication list, grouped by year, newest first.
 #' @param status_order which status groups to print, in order, with headings
 render_publications <- function(df = site_data("publications"),
-                                groups = c(published = "Peer-reviewed and invited",
+                                groups = c(published = "",
                                            revise = "Under review",
                                            inprep = "In preparation")) {
   out <- character(0)
@@ -324,7 +238,8 @@ render_publications <- function(df = site_data("publications"),
     sub <- df[df$status == key, , drop = FALSE]
     if (!nrow(sub)) next
     sub <- by_year_desc(sub)
-    out <- c(out, section(groups[[key]], eyebrow = sprintf("%d entries", nrow(sub))))
+    # A group titled "" runs straight into its list. No entry counts anywhere.
+    if (has_text(groups[[key]])) out <- c(out, section(groups[[key]]))
 
     rows <- lapply(seq_len(nrow(sub)), function(i) {
       r <- as.list(sub[i, ])
@@ -333,18 +248,6 @@ render_publications <- function(df = site_data("publications"),
     out <- c(out, gutter(rows, class = "gutter--refs"))
   }
   paste(out, collapse = "\n")
-}
-
-#' The three-or-so papers flagged selected = TRUE, for the front page.
-render_selected <- function(df = site_data("publications"), n = 3) {
-  sub <- df[is_yes(df$selected), , drop = FALSE]
-  if (!nrow(sub)) return("")
-  sub <- utils::head(by_year_desc(sub), n)
-  rows <- lapply(seq_len(nrow(sub)), function(i) {
-    r <- as.list(sub[i, ])
-    list(year = r$year, title = format_reference(r))
-  })
-  gutter(rows, class = "gutter--refs")
 }
 
 # --- other list pages ---------------------------------------------------------
@@ -394,7 +297,7 @@ render_talks <- function(df = site_data("talks"), kinds = c("symposium", "talk",
     sub <- df[df$kind == k, , drop = FALSE]
     if (!nrow(sub)) next
     sub <- by_year_desc(sub)
-    out <- c(out, section(headings[[k]], eyebrow = sprintf("%d entries", nrow(sub))))
+    out <- c(out, section(headings[[k]]))
     rows <- lapply(seq_len(nrow(sub)), function(i) {
       r <- as.list(sub[i, ])
       list(
@@ -468,28 +371,41 @@ render_education <- function(df = site_data("education")) {
 
 # --- interests grid -----------------------------------------------------------
 
-#' Two-column keyword grid. Edit the vectors, not the markup.
+#' Keyword grid. Edit the vectors, not the markup. A column whose heading is ""
+#' prints its list without an eyebrow.
 render_interests <- function(
     questions = c("Subjective longevity expectations",
                   "The diploma divide in life expectancy",
                   "Financial strain and cognitive health",
-                  "Emotional well-being in later life",
-                  "Access to prior knowledge across age",
-                  "Intergenerational contact"),
-    methods = c("Nationally representative probability samples",
-                "Ordinal and linear regression",
-                "Daily diary and experience sampling",
-                "Experimental memory paradigms",
-                "Neuropsychological assessment",
-                "R, SPSS, Qualtrics")) {
+                  "Socioemotional well-being in later life",
+                  "Access to prior knowledge across age")
+    # --- Approaches column, switched off for now -------------------------------
+    # To bring it back: uncomment the `methods` argument just below (its leading
+    # comma included) and the col("Approaches", methods) line at the end of this
+    # function. The grid returns to two columns on its own.
+    #
+    # , methods = c("Nationally representative probability samples",
+    #               "Ordinal and linear regression",
+    #               "Daily diary and experience sampling",
+    #               "Experimental memory paradigms",
+    #               "Neuropsychological assessment",
+    #               "R, SPSS, Qualtrics")
+    ) {
   col <- function(head, items) {
     paste0(
-      '<div class="grid__col"><p class="eyebrow">', esc(head), "</p><ul>",
+      '<div class="grid__col">',
+      if (has_text(head)) paste0('<p class="eyebrow">', esc(head), "</p>") else "",
+      "<ul>",
       paste0("<li>", esc(items), "</li>", collapse = ""),
       "</ul></div>"
     )
   }
-  paste0('<div class="grid grid--interests">', col("Questions", questions), col("Approaches", methods), "</div>")
+  paste0(
+    '<div class="grid grid--interests">',
+    col("", questions),
+    # col("Approaches", methods),
+    "</div>"
+  )
 }
 
 # --- structured data for search engines --------------------------------------

@@ -32,16 +32,11 @@ website:
     left:
       - href: index.qmd
         text: about
-      - href: research.qmd
-        text: research
+      # "research" is the label; the page behind it is the publication list.
       - href: publications.qmd
-        text: publications
-      - href: talks.qmd
-        text: talks
+        text: research
       - href: teaching.qmd
         text: teaching
-      - href: awards.qmd
-        text: awards
       - href: outreach.qmd
         text: outreach
       - href: cv.qmd
@@ -59,7 +54,7 @@ website:
     left: |
       &copy; 2026 Kathrine Whitman
     right: |
-      <span class="footer-mono">Built with Quarto &middot; hosted on GitHub Pages</span>
+      <a class="footer-top" href="#">back to top &uarr;</a>
 
 # ------------------------------------------------------------------------------
 # Format

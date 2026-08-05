@@ -7,11 +7,7 @@ description: "Curriculum vitae of Kathrine Whitman, Ph.D. candidate in psycholog
 #| output: asis
 source("R/site.R")
 
-cat(page_header(
-  title   = "Curriculum vitae",
-  eyebrow = "Full record",
-  lede    = "Assembled from the same data files as the rest of this site, so it cannot drift out of step with them."
-))
+cat(page_header(title = "Curriculum vitae"))
 
 # Drop your PDF at assets/pdf/Whitman_CV.pdf and this button starts working.
 cat(paste0(
@@ -21,30 +17,30 @@ cat(paste0(
   "</nav>"
 ))
 
-cat(section("Education", eyebrow = "Degrees"))
+cat(section("Education"))
 cat(render_education())
 
-cat(section("Research positions", eyebrow = "Appointments"))
-cat(render_positions())
-
-cat(section("Publications", eyebrow = "Peer-reviewed and in press"))
-cat(render_publications())
-
-cat(section("Talks and posters", eyebrow = "Conference record"))
-cat(render_talks())
-
-cat(section("Honours and awards", eyebrow = "Fellowships and scholarships"))
+cat(section("Awards"))
 cat(render_awards())
 
-cat(section("Teaching", eyebrow = "Courses"))
+cat(section("Publications"))
+cat(render_publications())
+
+cat(section("Conferences"))
+cat(render_talks())
+
+cat(section("Research positions"))
+cat(render_positions())
+
+cat(section("Teaching"))
 cat(render_teaching(kind = "ta"))
 
-cat(section("Guest lectures", eyebrow = "Invited sessions"))
+cat(section("Guest lectures"))
 cat(render_teaching(kind = "lecture"))
 
-cat(section("Mentorship and service", eyebrow = "Departmental and beyond"))
+cat(section("Mentorship and service"))
 cat(render_service())
 
-cat(section("Community presentations", eyebrow = "Public audiences"))
+cat(section("Community presentations"))
 cat(render_community())
 ```

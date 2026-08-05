@@ -6,12 +6,9 @@ description: "Courses taught and guest lectures given by Kathrine Whitman at Sta
 ```{r}
 #| output: asis
 source("R/site.R")
-cat(page_header(
-  title   = "Teaching",
-  eyebrow = "Courses and lectures"
-))
-cat(section("Teaching assistantships", eyebrow = "Courses"))
+cat(page_header(title = "Teaching"))
+cat(section("Teaching assistantships"))
 cat(render_teaching(kind = "ta"))
-cat(section("Guest lectures", eyebrow = "Invited sessions"))
+cat(section("Guest lectures"))
 cat(render_teaching(kind = "lecture"))
 ```

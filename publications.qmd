@@ -1,16 +1,12 @@
 ---
-title: "Publications"
+title: "Research"
 description: "Peer-reviewed articles, book chapters and manuscripts under review by Kathrine Whitman."
 ---
 
 ```{r}
 #| output: asis
 source("R/site.R")
-cat(page_header(
-  title   = "Publications",
-  eyebrow = "Peer-reviewed and in press",
-  lede    = "Shared first authorship is marked with an asterisk. Where a DOI exists it is linked."
-))
+cat(page_header(title = "Publications"))
 cat(render_publications())
 
 # Emits one schema.org ScholarlyArticle per published item, so search engines

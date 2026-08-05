@@ -41,8 +41,13 @@ check_setup <- function() {
   data_files <- list.files("data", pattern = "\\.csv$")
   message("v Data files: ", length(data_files), " (", paste(data_files, collapse = ", "), ")")
 
-  if (!file.exists("assets/img/portrait.jpg")) {
-    message("! No portrait at assets/img/portrait.jpg — the front page will show a grey circle")
+  photo <- sub('.*photo *= *"([^"]+)".*', "\\1",
+               grep("photo *=", readLines("index.qmd"), value = TRUE)[1])
+  if (!is.na(photo) && !file.exists(photo)) {
+    message("x index.qmd asks for ", photo, " but that file is missing — the ",
+            "front page will show a broken image")
+  } else {
+    message("v Portrait present: ", photo)
   }
 
   invisible(ok)
@@ -90,8 +95,6 @@ audit <- function() {
     note("publications: unrecognised status ", paste(shQuote(bad_status), collapse = ", "),
          " — these rows will not appear anywhere")
   }
-  if (!any(is_yes(pubs$selected))) note("publications: nothing marked selected, so the front page will have an empty 'Selected work'")
-
   talks <- site_data("talks")
   bad_kind <- setdiff(unique(talks$kind), c("symposium", "talk", "poster"))
   if (length(bad_kind)) note("talks: unrecognised kind ", paste(shQuote(bad_kind), collapse = ", "))
@@ -126,26 +129,17 @@ audit <- function() {
 
 
 # --- 4. Publish ---------------------------------------------------------------
-# First time only: create an empty GitHub repository named
-# <your-username>.github.io, then from the RStudio Terminal:
+# There is nothing to run here. The site is deployed by GitHub Actions:
+# .github/workflows/publish.yml rebuilds and redeploys on every push to main.
 #
-#   git init
-#   git add .
-#   git commit -m "First commit"
-#   git branch -M main
-#   git remote add origin https://github.com/<your-username>/<your-username>.github.io.git
-#   git push -u origin main
+# To publish a change:
+#   1. Save your edits and check them with preview().
+#   2. In GitHub Desktop, tick the changed files, write a summary, Commit to main.
+#   3. Push origin. The site updates a couple of minutes later at
+#      https://kathrinewhitman.github.io
 #
-# Then run publish() once. It creates a gh-pages branch, pushes the built site
-# to it, and records the settings in _publish.yml so later runs need no input.
-
-publish <- function() {
-  quarto::quarto_publish_site(server = "gh-pages")
-}
-
-# If you would rather have GitHub build the site on every push, delete the call
-# above and use the workflow in .github/workflows/publish.yml instead. In that
-# case set Settings > Pages > Source to "GitHub Actions" in your repository.
+# Do not use quarto::quarto_publish_site() — it deploys from a gh-pages branch
+# and would fight with the Actions workflow above.
 
 
 # --- 5. Refresh the R script that renders content -----------------------------
