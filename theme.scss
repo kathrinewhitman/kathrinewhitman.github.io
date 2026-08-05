@@ -246,8 +246,8 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 .hero__roles li:first-child { color: var(--ink); }
 
 .portrait {
-  width: 168px;
-  height: 168px;
+  width: 200px;
+  height: 200px;
   border-radius: 50%;
   object-fit: cover;
   background: var(--mist);
@@ -581,7 +581,7 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 @media (max-width: 760px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .hero { display: flex; flex-direction: column-reverse; align-items: flex-start; }
-  .portrait { width: 116px; height: 116px; }
+  .portrait { width: 132px; height: 132px; }
   .grid--interests { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 
   // The axis stands upright: same --p percentages, applied to top instead of
