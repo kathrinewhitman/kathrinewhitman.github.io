@@ -36,14 +36,21 @@ McKenna College, studying the effect of prior knowledge in learning and memory i
 
 Alongside research, I strongly value mentorship and enjoy working with
 [Paths to PhD,](https://psychology.stanford.edu/) the Next-Generation
-Psychology Scholars Program, various pen-pal initiatives, and undergraduate research assistants. 
+Psychology Scholars Program, various pen-pal initiatives, and undergraduate research assistants.
+
+I enjoy learning about the positivity effect of aging and the <a class="reveal" data-bs-toggle="collapse" href="#louie" role="button" aria-expanded="false" aria-controls="louie">pawsitivity effect of Louie</a>.
 
 :::
 
 ```{r}
 #| output: asis
-cat(section("Interests"))
-cat(render_interests())
+# The photos of Louie, collapsed until the link above is clicked. Rows come
+# from data/gallery.csv; the id here must match the href on that link.
+cat(reveal_gallery("louie"))
+
+# Interests grid, switched off for now. To bring it back, uncomment both lines.
+# cat(section("Interests"))
+# cat(render_interests())
 
 # Machine-readable identity for search engines.
 cat(person_jsonld())

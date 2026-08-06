@@ -408,6 +408,69 @@ render_interests <- function(
   )
 }
 
+# --- revealed photo gallery ---------------------------------------------------
+
+#' A carousel that stays collapsed until an inline link opens it. The link lives
+#' in the page prose as raw HTML and carries Bootstrap's collapse attributes:
+#'
+#'   <a class="reveal" data-bs-toggle="collapse" href="#louie" role="button"
+#'      aria-expanded="false" aria-controls="louie">pawsitivity effect</a>
+#'
+#' Quarto already ships Bootstrap's JS, so the collapse and the slide both come
+#' for free — there is no custom JavaScript anywhere in this site.
+#'
+#' Rows whose image file is missing are skipped, so a half-filled gallery.csv
+#' can never put broken images on the page. If no file exists yet the whole
+#' block renders as nothing and the link opens to empty space.
+#'
+#' @param id must match the href on the trigger link, without the "#"
+#' @param group which rows of data/gallery.csv to show; defaults to the id
+#' @param dir folder holding the image files
+reveal_gallery <- function(id, group = id, df = site_data("gallery"),
+                           dir = "assets/img/gallery") {
+  sub <- df[df$group == group, , drop = FALSE]
+  if (nrow(sub)) {
+    here <- vapply(sub$file, function(f) file.exists(file.path(dir, f)), logical(1))
+    sub <- sub[here, , drop = FALSE]
+  }
+  if (!nrow(sub)) return("")
+
+  slides <- vapply(seq_len(nrow(sub)), function(i) {
+    r <- as.list(sub[i, ])
+    sprintf(
+      # No loading="lazy" here. These images start inside a collapsed (display:
+      # none) container, and a lazy image skipped at parse time is never
+      # revisited when the container opens — it simply never loads.
+      '<div class="carousel-item%s"><img class="gallery__img" src="%s" alt="%s">%s</div>',
+      if (i == 1) " active" else "",
+      esc(paste0(dir, "/", r$file)),
+      esc(r$alt),
+      if (has_text(r$caption)) sprintf('<p class="gallery__caption">%s</p>', esc(r$caption)) else ""
+    )
+  }, character(1))
+
+  # One picture needs no arrows.
+  arrows <- if (nrow(sub) > 1) {
+    ctrl <- function(dir_name, glyph, label) sprintf(
+      paste0('<button class="carousel-control-%s" type="button" ',
+             'data-bs-target="#%s-carousel" data-bs-slide="%s">',
+             '<span class="gallery__arrow" aria-hidden="true">%s</span>',
+             '<span class="visually-hidden">%s</span></button>'),
+      dir_name, esc(id), dir_name, glyph, label
+    )
+    paste0(ctrl("prev", "&#8249;", "Previous"), ctrl("next", "&#8250;", "Next"))
+  } else ""
+
+  paste0(
+    sprintf('<div class="collapse gallery" id="%s">', esc(id)),
+    # data-bs-interval="false" stops it advancing on its own; the reader steers.
+    sprintf('<div id="%s-carousel" class="carousel slide" data-bs-interval="false">', esc(id)),
+    '<div class="carousel-inner">', paste(slides, collapse = ""), "</div>",
+    arrows,
+    "</div></div>"
+  )
+}
+
 # --- structured data for search engines --------------------------------------
 
 #' Split an APA author string into individual names.

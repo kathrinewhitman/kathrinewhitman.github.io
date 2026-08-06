@@ -280,6 +280,67 @@ a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 
 
 // ==============================================================================
+// Revealed gallery
+// ==============================================================================
+// An inline link opens a carousel below the paragraph. Bootstrap does the
+// collapsing and the sliding; everything here is appearance only.
+
+.reveal { cursor: pointer; }
+.reveal::after {
+  content: "\00A0\25B8";              // ▸, turns down when open
+  font-size: 0.75em;
+  color: var(--verdigris);
+}
+.reveal[aria-expanded="true"]::after { content: "\00A0\25BE"; }
+
+.gallery {
+  margin: 1.75rem 0 0;
+  max-width: 24rem;                   // portrait photographs, so a narrow block
+}
+
+// A fixed ratio keeps the page from jumping as the reader pages through. It
+// matches the 3:4 of the photographs, and `contain` means anything a different
+// shape is letterboxed against the mist rather than cropped.
+.gallery__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  background: var(--mist);
+}
+
+.gallery__caption {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.03em;
+  color: var(--slate);
+  margin: 0.6rem 0 0;
+}
+
+// Bootstrap's own controls are white SVGs meant to sit over dark photographs.
+// These are plain glyphs in the site palette instead.
+.gallery .carousel-control-prev,
+.gallery .carousel-control-next { width: 3.25rem; opacity: 1; }
+
+.gallery__arrow {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--ink);
+  background: rgba(250, 250, 249, 0.88);
+  border: 1px solid var(--mist);
+  transition: background 120ms ease, border-color 120ms ease;
+}
+.gallery .carousel-control-prev:hover .gallery__arrow,
+.gallery .carousel-control-next:hover .gallery__arrow {
+  background: var(--paper);
+  border-color: var(--slate);
+}
+
+// ==============================================================================
 // The year gutter — a monospaced year column beside each entry
 // ==============================================================================
 
