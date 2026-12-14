@@ -19,7 +19,7 @@ source("R/build.R")
 
 preview()               # live preview, rebuilds on save
 build()                 # build everything into _site/
-build_page("cv.qmd")    # rebuild one page, much faster
+build_page("publications.qmd")   # rebuild one page, much faster
 audit()                 # check the data before publishing
 check_setup()           # confirm Quarto and the project files are in place
 ```
@@ -113,10 +113,9 @@ invisible in the meantime. Nothing is deleted.
 _quarto.yml          site config: navigation, search, footer, metadata
 theme.scss           the whole design system
 index.qmd            about page
-publications.qmd     publications (the "research" tab points here)
+publications.qmd     publications
 teaching.qmd         courses and guest lectures
 outreach.qmd         community talks, service, mentorship
-cv.qmd               full CV, assembled from every data file
 404.qmd              not-found page
 R/site.R             the content engine — reads CSVs, writes HTML
 R/build.R            check_setup, preview, build, build_page, audit

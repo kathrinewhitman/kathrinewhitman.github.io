@@ -32,15 +32,12 @@ website:
     left:
       - href: index.qmd
         text: about
-      # "research" is the label; the page behind it is the publication list.
       - href: publications.qmd
-        text: research
+        text: publications
       - href: teaching.qmd
         text: teaching
       - href: outreach.qmd
         text: outreach
-      - href: cv.qmd
-        text: cv
 
   page-navigation: false
   back-to-top-navigation: true

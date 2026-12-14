@@ -1,5 +1,5 @@
 ---
-title: "Research"
+title: "Publications"
 description: "Peer-reviewed articles, book chapters and manuscripts under review by Kathrine Whitman."
 ---
 
