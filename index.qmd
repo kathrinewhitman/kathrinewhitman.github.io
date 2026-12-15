@@ -12,7 +12,7 @@ cat(render_hero(
   name  = "Kathrine Whitman",
   roles = c(
     "Ph.D. Candidate in Psychology | Stanford University",
-    "[Knight Hennessy Scholar](https://knight-hennessy.stanford.edu/)"
+    "[Knight Hennessy Scholar](https://knight-hennessy.stanford.edu/people/kathrine-whitman/)"
   ),
   photo = "assets/img/portrait5.png",
   alt   = "Kathrine Whitman Photo"
@@ -26,19 +26,14 @@ I study how social determinants of health, like education, shape inequities acro
 I am a Ph.D. candidate in psychology at Stanford University, where I work with
 [Dr. Laura Carstensen](https://profiles.stanford.edu/laura-carstensen) in the
 [Lifespan Development Laboratory](https://lifespan.stanford.edu/). My research
-examines how structural conditions — education, income, financial strain — produce
-disparities in health, cognition, and longevity. I'm especially interested in education and metacognition, as well as subjective experiences related to time. Much of my current
-work focuses on the widening gap in life expectancy between those with and
-without a college degree - and whether people's expectations of their mortality reflect that divide.
+examines how structural conditions, like education, produce cumulative advantages/disadvantages in health, cognition, and longevity. Much of my current work focuses on the widening gap in life expectancy between those with and without a college degree - and whether people's expectations of their mortality reflect that divide.
 
 Before Stanford, I worked as a lab manager in the [Umanath Memory and Aging Lab](https://www.umanathlab.com/) at Claremont
-McKenna College, studying the effects of prior knowledge in memory retrieval in younger and older adults. Earlier, I studied protective factors in late-life suicide and depression at the University of Pittsburgh Medical Center. After I earned my B.A. in neuroscience from Claremont McKenna College, I spent a year working in Copenhagen, Denmark, leading study tours across Europe.
+McKenna College, studying learning and memory in younger and older adults. Earlier, I studied protective factors in late-life suicide and depression at the University of Pittsburgh Medical Center. After I earned my B.A. in neuroscience from Claremont McKenna College, I spent a year working in Copenhagen, Denmark, leading study tours across Europe.
 
-Alongside research, I strongly value mentorship and enjoy working with
-[Paths to PhD,](https://psychology.stanford.edu/) the Next-Generation
-Psychology Scholars Program, various pen-pal initiatives, and undergraduate research assistants.
+Alongside research, I enjoy learning more about pedagogy, learning strategies, and [ethical questions in higher education](https://ethicsinsociety.stanford.edu/people/kathrine-whitman). I strongly value mentorship and enjoy working with [Paths to PhD,](https://psychology.stanford.edu/) the Next-Generation Psychology Scholars Program, and undergraduate research assistants.
 
-I enjoy learning about the positivity effect of aging and the <a class="reveal" data-bs-toggle="collapse" href="#louie" role="button" aria-expanded="false" aria-controls="louie">pawsitivity effect of Louie</a>.
+Finally, I like thinking about the positivity effect of aging and the <a class="reveal" data-bs-toggle="collapse" href="#louie" role="button" aria-expanded="false" aria-controls="louie">pawsitivity effect of Louie</a>.
 
 :::
 
